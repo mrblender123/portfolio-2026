@@ -9,7 +9,7 @@ window.PORTFOLIO = {
     alt: 'Animated designer working at a desk with multiple screens'
   },
   introLead: 'Brand designer,',
-  intro: 'Exploring smart and playful ideas through design, strategy, AI and motion. Open to full-time roles. Drop me a line:',
+  intro: "exploring smart and playful ideas through branding, packaging design, strategy, AI and motion. Have something in mind? Let's talk. Drop me a line:",
   email: 'Bycheshin@gmail.com',
   linkedin: '',
   aboutUrl: './about.html',
