@@ -10,7 +10,7 @@ DIST = ROOT / 'dist'
 subprocess.run(['python3', str(ROOT/'scripts/build-projects.py')], cwd=ROOT, check=True)
 if DIST.exists(): shutil.rmtree(DIST)
 DIST.mkdir()
-pages = ['index.html', 'about.html']
+pages = ['index.html', 'about.html', 'sigiriya-kayak.html']
 for config in sorted((ROOT/'projects').glob('*/project.json')):
     project = json.loads(config.read_text())
     if project.get('preview'): continue

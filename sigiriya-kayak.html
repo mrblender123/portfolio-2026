@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Sigiriya Kayak — Yitzchok Cheshin</title>
+  <meta name="description" content="A film by Yitzchok Cheshin.">
+  <link rel="icon" href="assets/favicon-v1.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon-32-v1.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon-v1.png" sizes="180x180">
+  <link rel="stylesheet" href="styles.css?v=standalone-film-1">
+  <style>
+    :root { color-scheme: dark; }
+    body.video-only { background: #10120f; color: #fff; }
+    .film-stage { min-height: 100vh; min-height: 100svh; padding: 16px; box-sizing: border-box; display: grid; place-items: center; }
+    .film-screen { position: relative; width: min(100%, calc((100vh - 32px) * .5625)); border-radius: var(--media-radius); overflow: hidden; background: #10120f; }
+    @supports (height: 100svh) { .film-screen { width: min(100%, calc((100svh - 32px) * .5625)); } }
+    .film-screen video { display: block; width: 100%; height: auto; aspect-ratio: 9/16; object-fit: contain; border-radius: var(--media-radius); }
+    .film-start { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; display: grid; place-items: center; border: 1px solid #ffffffa6; border-radius: 50%; padding: 0; background: #10120fbf; color: #fff; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .film-start:hover { background: #10120fe6; }
+    .film-start:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+    .film-start:disabled { cursor: wait; }
+    .film-start[hidden] { display: none; }
+    .film-start svg { width: 25px; height: 25px; margin-left: 4px; }
+    .film-start[data-loading] svg { visibility: hidden; }
+    .film-start[data-loading]::after { content: ''; position: absolute; width: 24px; height: 24px; border: 2px solid #ffffff5c; border-top-color: white; border-radius: 50%; animation: loading .8s linear infinite; }
+    @keyframes loading { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .film-start[data-loading]::after { animation: none; } }
+  </style>
+</head>
+<body class="video-only">
+  <main class="film-stage" aria-label="Sigiriya Kayak film">
+    <div class="film-screen">
+      <video id="film" width="720" height="1280" controls playsinline preload="none" poster="assets/films/sigiriya-kayak-poster.jpg" aria-label="Sigiriya Kayak film by Yitzchok Cheshin">
+        <source src="assets/films/sigiriya-kayak.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="assets/films/sigiriya-kayak.mp4">Open the film</a>.
+      </video>
+      <button class="film-start" type="button" hidden aria-label="Play video with sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3v18l16-9z"/></svg>
+      </button>
+      <p class="sr-only" role="status" aria-live="polite" id="film-status"></p>
+    </div>
+  </main>
+  <script>
+    const film = document.querySelector('#film');
+    const start = document.querySelector('.film-start');
+    const status = document.querySelector('#film-status');
+    film.controls = false;
+    start.hidden = false;
+    start.addEventListener('click', async () => {
+      start.disabled = true;
+      start.setAttribute('data-loading', '');
+      status.textContent = 'Loading video.';
+      film.controls = true;
+      try {
+        await film.play();
+      } catch {
+        start.hidden = true;
+        status.textContent = 'Use the video controls to start the film.';
+      } finally {
+        start.disabled = false;
+        start.removeAttribute('data-loading');
+      }
+    });
+    film.addEventListener('playing', () => {
+      start.hidden = true;
+      status.textContent = '';
+    });
+    film.addEventListener('ended', () => {
+      start.hidden = false;
+      start.setAttribute('aria-label', 'Replay video with sound');
+    });
+    film.addEventListener('error', () => {
+      film.controls = true;
+      start.hidden = true;
+      status.textContent = 'The video could not load. Please refresh and try again.';
+    });
+  </script>
+</body>
+</html>
