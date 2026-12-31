@@ -4,6 +4,7 @@ window.PORTFOLIO = {
   firstName: 'Yitzchok',
   lastName: 'Cheshin',
   heroMedia: {
+    enabled: false, // Set to true to bring back the animated designer at the desk.
     video: 'assets/home-hero-v4-pingpong.mp4',
     poster: 'assets/home-hero-v4-poster.jpg',
     alt: 'Animated designer working at a desk with multiple screens'

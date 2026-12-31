@@ -45,12 +45,17 @@
     const intro = el('p','home-hero-intro');
     intro.append(el('strong','',site.introLead+' '),document.createTextNode(site.intro+' '),link(site.email,`mailto:${site.email}`));
     copy.append(heading,intro,link(site.heroButton,`mailto:${site.email}`,'home-hero-contact'));
-    const media = el('figure','home-hero-media');
-    const video = el('video');
-    video.src = site.heroMedia.video; video.poster = site.heroMedia.poster;
-    video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
-    video.width = 1920; video.height = 1080; video.setAttribute('aria-label',site.heroMedia.alt);
-    media.append(video); inner.append(copy,media); hero.replaceChildren(inner);
+    inner.append(copy);
+    if (site.heroMedia.enabled !== false) {
+      const media = el('figure','home-hero-media');
+      const video = el('video');
+      video.src = site.heroMedia.video; video.poster = site.heroMedia.poster;
+      video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
+      video.width = 1920; video.height = 1080; video.setAttribute('aria-label',site.heroMedia.alt);
+      media.append(video);
+      inner.append(media);
+    }
+    hero.replaceChildren(inner);
   }
   all('.framer-118s05h p').forEach(p => {
     const lead = el('strong', '', site.introLead + ' ');
