@@ -46,7 +46,15 @@
     intro.append(el('strong','',site.introLead+' '),document.createTextNode(site.intro+' '),link(site.email,`mailto:${site.email}`));
     copy.append(heading,intro,link(site.heroButton,`mailto:${site.email}`,'home-hero-contact'));
     inner.append(copy);
-    if (site.heroMedia.enabled !== false) {
+    if (site.heroMedia.mode === 'artwork') {
+      const artwork = el('img','home-hero-artwork');
+      artwork.alt = '';
+      artwork.width = 1080;
+      artwork.height = 1340;
+      artwork.fetchPriority = 'high';
+      artwork.src = site.heroMedia.artwork;
+      inner.append(artwork);
+    } else if (site.heroMedia.mode === 'desk') {
       const media = el('figure','home-hero-media');
       const video = el('video');
       video.src = site.heroMedia.video; video.poster = site.heroMedia.poster;
