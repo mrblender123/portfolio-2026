@@ -5,7 +5,7 @@ window.PORTFOLIO = {
   lastName: 'Cheshin',
   heroMedia: {
     mode: 'artwork', // 'desk' restores the animation. 'none' shows just the text.
-    artwork: 'assets/home-hero-geometric.webp',
+    artwork: 'assets/home-hero-geometric-v2.webp',
     video: 'assets/home-hero-v4-pingpong.mp4',
     poster: 'assets/home-hero-v4-poster.jpg',
     alt: 'Animated designer working at a desk with multiple screens'
